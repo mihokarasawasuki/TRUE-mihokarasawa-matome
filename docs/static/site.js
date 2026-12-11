@@ -7,6 +7,11 @@
     menu.setAttribute('aria-expanded', String(nav.classList.toggle('show')));
   });
 
+  // 下のページがある項目は、矢印で開け閉めする(名前を押すとそのページへ移る)
+  nav.querySelectorAll('.toggle').forEach((b) => b.addEventListener('click', () => {
+    b.setAttribute('aria-expanded', String(b.parentElement.classList.toggle('open')));
+  }));
+
   // 履歴などから来たとき、その公演の折りたたみを開く
   function openTarget() {
     const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -29,7 +34,6 @@
   // 2024年9月1日、2024/9/1 を 2024-09-01 と同じにする
   const dates = (s) => s.normalize('NFKC').replace(/(\d{4})[年/.-](\d{1,2})(?:[月/.-](\d{1,2})?日?)?(?!\d)/g,
     (_, y, m, d) => y + m.padStart(2, '0') + (d ? d.padStart(2, '0') : ''));
-  const LIMIT = 50;
   let index = null;
   let loading = null;
   function load() {
@@ -58,7 +62,7 @@
     // 題や読みが一致するものを先に出す
     const rank = (x) => (x.title_key === q || x.exact.includes(q) ? 0 : x.title_key.startsWith(q) ? 1 : x.title_key.includes(q) ? 2 : 3);
     hits.sort((a, b) => rank(a) - rank(b));
-    const items = hits.slice(0, LIMIT).map((x) => {
+    const items = hits.map((x) => {
       const a = document.createElement('a');
       a.href = root + x.path;
       a.textContent = x.title;
@@ -67,9 +71,9 @@
       a.append(small);
       return a;
     });
-    if (!hits.length || hits.length > LIMIT) {
+    if (!hits.length) {
       const p = document.createElement('p');
-      p.textContent = hits.length ? `${hits.length}件のうち${LIMIT}件` : '見つかりませんでした';
+      p.textContent = '見つかりませんでした';
       items.push(p);
     }
     list.replaceChildren(...items.map((x) => {
