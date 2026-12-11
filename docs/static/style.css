@@ -20,7 +20,7 @@ nav li ul { display: none; margin: 0; padding: 0; list-style: none; }
 nav li.open ul { display: block; }
 .search { position: relative; margin: 20px 20px 0 48px; }
 .search input { width: 100%; padding: 8px 10px; border: 1px solid #8a8d3a; border-radius: 4px; background: #fff; font: inherit; font-size: 14px; }
-.results { margin: 4px 0 0; padding: 0; background: #fff; border: 1px solid #8a8d3a; border-radius: 4px; list-style: none; }
+.results { position: fixed; z-index: 1; width: min(460px, calc(100vw - 72px)); max-height: 60vh; overflow-y: auto; margin: 4px 0 0; padding: 0; box-shadow: 0 4px 16px #0003; background: #fff; border: 1px solid #8a8d3a; border-radius: 4px; list-style: none; }
 nav .results a { padding: 8px 10px; font-size: 13px; border-bottom: 1px solid #eee; }
 .results small, .results p { display: block; margin: 0; color: var(--muted); }
 .results p { padding: 8px 10px; font-size: 13px; }
@@ -79,6 +79,7 @@ footer p { margin: 0; }
   nav li a { padding: 10px 8px 10px 16px; }
   nav li li a { padding-left: 36px; }
   .search { margin: 8px 0 0; }
+  .results { position: static; width: auto; box-shadow: none; }
   body > main, body > footer { margin-left: 0; padding: 0 18px; }
   h1 { margin: 40px 0 32px; font-size: 26px; }
   .kana { margin: 32px 0 -36px; }
